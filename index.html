@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .calculator {
+            width: 300px;
+            background: #222;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+        .display {
+            width: 100%;
+            height: 60px;
+            background: #222;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: right;
+            padding: 2px;
+            font-size: 24px;
+            color: white;   
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 50px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #444;
+            color: #fff;
+        }
+
+        button:hover {
+            background: #fff;
+        }
+
+        .operator {
+            background: #555;
+        }
+
+        .operator:hover {
+            background: #555;
+        }
+
+        .equal {
+            background: #34a00f;
+        }
+
+        .equal:hover {
+            background: #555;
+        }
+
+        .wide {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <div class="display" id="display"></div>
+
+        <div class="buttons">
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendSymbol('%')">%</button>
+            <button class="operator" onclick="appendSymbol('*')">*</button>
+
+            <button onclick="appendSymbol('1')">1</button>
+            <button onclick="appendSymbol('2')">2</button>
+            <button onclick="appendSymbol('3')">3</button>
+            <button class="operator" onclick="appendSymbol('-')">-</button>
+
+            <button onclick="appendSymbol('4')">4</button>
+            <button onclick="appendSymbol('5')">5</button>
+            <button onclick="appendSymbol('6')">6</button>
+            <button class="operator" onclick="appendSymbol('+')">+</button>
+
+            <button onclick="appendSymbol('7')">7</button>
+            <button onclick="appendSymbol('8')">8</button>
+            <button onclick="appendSymbol('9')">9</button>
+            <button onclick="appendSymbol('/')">/</button>
+
+            <button class="wide equal" onclick="calculate()">=</button>
+            <button onclick="appendSymbol('0')">0</button>
+            <button onclick="appendSymbol('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+
+        function appendSymbol(symbol) {
+            display.innerHTML += symbol;
+        }
+
+        function clearDisplay() {
+            display.innerHTML = "";
+        }
+
+        function deleteLast() {
+            display.innerHTML = display.innerHTML.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                display.innerHTML = eval(display.innerHTML);
+            } catch {
+                display.innerHTML = "Error";
+            }
+        }
+    </script>
+
+</body>
+</html>
